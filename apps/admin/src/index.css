@@ -1,0 +1,331 @@
+/**
+ * index.css — Design Token Foundation
+ *
+ * Paul Augustine Owoicho Portfolio CMS — Admin
+ *
+ * This file is the authoritative source of CSS custom properties for the
+ * entire admin application. All values here are derived from:
+ *   docs/UI-SYSTEM-DESIGN.md
+ *
+ * Token hierarchy:
+ *   Primitive brand tokens
+ *       ↓
+ *   Semantic tokens
+ *       ↓
+ *   Component tokens
+ *       ↓
+ *   UI components
+ *
+ * RULE: Components must consume tokens — never raw hex values.
+ * RULE: The Theme Editor will update these variables; component source must not change.
+ */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Google Fonts fallback (loaded via index.html link) ─────────────────── */
+/* Inter · Space Grotesk · JetBrains Mono */
+
+/* ─── Primitive Brand Tokens ─────────────────────────────────────────────── */
+
+:root {
+  /* Brand — from UI-SYSTEM-DESIGN.md §4 */
+  --brand-primary:      #4F46E5;
+  --brand-primary-dark: #3730A3;
+  --brand-accent:       #E07A6F;
+  --brand-highlight:    #F59E0B;
+
+  /* Light theme raw values — from UI-SYSTEM-DESIGN.md §4 */
+  --light-background: #F8FAFC;
+  --light-surface:    #FFFFFF;
+  --light-text:       #0F172A;
+  --light-text-muted: #475569;
+  --light-border:     #E2E8F0;
+
+  /* Dark theme raw values — from UI-SYSTEM-DESIGN.md §4 */
+  --dark-background: #0B1020;
+  --dark-surface:    #121A2F;
+  --dark-text:       #E2E8F0;
+  --dark-border:     #24304A;
+}
+
+/* ─── Light Theme (default) ─────────────────────────────────────────────── */
+
+:root,
+[data-theme="light"] {
+  /* Brand tokens */
+  --color-primary:      var(--brand-primary);
+  --color-primary-dark: var(--brand-primary-dark);
+  --color-accent:       var(--brand-accent);
+  --color-highlight:    var(--brand-highlight);
+
+  /* Surface tokens */
+  --color-background:       var(--light-background);
+  --color-surface:          var(--light-surface);
+  --color-surface-elevated: #FFFFFF;
+
+  /* Text tokens */
+  --color-text:        var(--light-text);
+  --color-text-muted:  var(--light-text-muted);
+  --color-text-inverse: #FFFFFF;
+
+  /* Border tokens */
+  --color-border:       var(--light-border);
+  --color-border-strong: #CBD5E1;
+
+  /* Semantic feedback tokens */
+  --color-success:         #10B981;
+  --color-success-surface: #ECFDF5;
+  --color-warning:         #F59E0B;
+  --color-warning-surface: #FFFBEB;
+  --color-error:           #EF4444;
+  --color-error-surface:   #FEF2F2;
+  --color-info:            #3B82F6;
+  --color-info-surface:    #EFF6FF;
+
+  /* Primary interactive states */
+  --color-primary-hover:  var(--brand-primary-dark);
+  --color-primary-active: #312E81;
+  --color-primary-subtle: #EEF2FF;
+
+  /* Accent interactive states */
+  --color-accent-hover: #D4695E;
+
+  /* Neutral states */
+  --color-muted-bg: #F1F5F9;
+  --color-muted-text: var(--light-text-muted);
+}
+
+/* ─── Dark Theme ─────────────────────────────────────────────────────────── */
+
+[data-theme="dark"] {
+  /* Surface tokens */
+  --color-background:       var(--dark-background);
+  --color-surface:          var(--dark-surface);
+  --color-surface-elevated: #1A2440;
+
+  /* Text tokens */
+  --color-text:        var(--dark-text);
+  --color-text-muted:  rgba(226, 232, 240, 0.6);
+  --color-text-inverse: var(--dark-background);
+
+  /* Border tokens */
+  --color-border:       var(--dark-border);
+  --color-border-strong: #3D5470;
+
+  /* Semantic feedback tokens (dark-adjusted) */
+  --color-success:         #34D399;
+  --color-success-surface: #064E3B;
+  --color-warning:         #FBBF24;
+  --color-warning-surface: #451A03;
+  --color-error:           #F87171;
+  --color-error-surface:   #450A0A;
+  --color-info:            #60A5FA;
+  --color-info-surface:    #1E3A5F;
+
+  /* Primary interactive states */
+  --color-primary-hover:  #6366F1;
+  --color-primary-active: #818CF8;
+  --color-primary-subtle: #1E1B4B;
+
+  /* Accent interactive states */
+  --color-accent-hover: #F0948A;
+
+  /* Neutral states */
+  --color-muted-bg: #1E2A42;
+  --color-muted-text: rgba(226, 232, 240, 0.6);
+}
+
+/* ─── Radius Tokens ──────────────────────────────────────────────────────── */
+
+:root {
+  /* From UI-SYSTEM-DESIGN.md §10 */
+  --radius-sm:   6px;
+  --radius-md:   8px;
+  --radius-lg:   12px;
+  --radius-xl:   16px;
+  --radius-pill: 9999px;
+}
+
+/* ─── Elevation / Shadow Tokens ──────────────────────────────────────────── */
+
+:root {
+  /* From UI-SYSTEM-DESIGN.md §10 */
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 12px 32px rgba(15, 23, 42, 0.12);
+}
+
+[data-theme="dark"] {
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.4);
+}
+
+/* ─── Spacing Tokens ─────────────────────────────────────────────────────── */
+
+:root {
+  /* 4px-based scale — from UI-SYSTEM-DESIGN.md §8 */
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  20px;
+  --space-6:  24px;
+  --space-8:  32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+  --space-32: 128px;
+}
+
+/* ─── Motion Tokens ──────────────────────────────────────────────────────── */
+
+:root {
+  /* From UI-SYSTEM-DESIGN.md §26 */
+  --duration-fast:   150ms;
+  --duration-normal: 200ms;
+  --duration-slow:   300ms;
+  --easing-default:  cubic-bezier(0.4, 0, 0.2, 1);
+  --easing-in:       cubic-bezier(0.4, 0, 1, 1);
+  --easing-out:      cubic-bezier(0, 0, 0.2, 1);
+}
+
+/* ─── Layout Tokens ──────────────────────────────────────────────────────── */
+
+:root {
+  /* From UI-SYSTEM-DESIGN.md §9 */
+  --content-width:      1280px;
+  --content-width-wide: 1440px;
+  --page-padding:       24px;
+  --sidebar-width:      240px;
+}
+
+/* ─── Typography Tokens ──────────────────────────────────────────────────── */
+
+:root {
+  --font-sans:    'Inter', system-ui, sans-serif;
+  --font-display: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  --font-mono:    'JetBrains Mono', 'Fira Code', monospace;
+}
+
+/* ─── Base Styles ────────────────────────────────────────────────────────── */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  border-color: var(--color-border);
+}
+
+html {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.5;
+  min-height: 100dvh;
+  transition:
+    background-color var(--duration-normal) var(--easing-default),
+    color var(--duration-normal) var(--easing-default);
+}
+
+/* ─── Focus Styles (Accessibility) ──────────────────────────────────────── */
+/* From UI-SYSTEM-DESIGN.md §25 */
+
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+/* ─── Reduced Motion ─────────────────────────────────────────────────────── */
+/* From UI-SYSTEM-DESIGN.md §26 */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ─── Scrollbar Styling ──────────────────────────────────────────────────── */
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border-strong);
+  border-radius: var(--radius-pill);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-muted);
+}
+
+/* ─── Selection ──────────────────────────────────────────────────────────── */
+
+::selection {
+  background: var(--color-primary-subtle);
+  color: var(--color-primary);
+}
+
+/* ─── Utility Layer ──────────────────────────────────────────────────────── */
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+
+  /* Semantic color utilities not covered by Tailwind config */
+  .text-success  { color: var(--color-success); }
+  .text-warning  { color: var(--color-warning); }
+  .text-error    { color: var(--color-error); }
+  .text-info     { color: var(--color-info); }
+
+  .bg-success-surface { background-color: var(--color-success-surface); }
+  .bg-warning-surface { background-color: var(--color-warning-surface); }
+  .bg-error-surface   { background-color: var(--color-error-surface); }
+  .bg-info-surface    { background-color: var(--color-info-surface); }
+
+  /* Muted background */
+  .bg-muted { background-color: var(--color-muted-bg); }
+
+  /* Surface elevated */
+  .bg-surface-elevated { background-color: var(--color-surface-elevated); }
+
+  /* Transition helpers */
+  .transition-colors-tokens {
+    transition:
+      background-color var(--duration-normal) var(--easing-default),
+      border-color var(--duration-normal) var(--easing-default),
+      color var(--duration-normal) var(--easing-default);
+  }
+}
